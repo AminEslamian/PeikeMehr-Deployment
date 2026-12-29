@@ -39,6 +39,6 @@ Thumbs.db
 .idea/
 .vscode/
 
-backup-postgres.sh
+/backup-postgres.sh
 *.dump
 backups/

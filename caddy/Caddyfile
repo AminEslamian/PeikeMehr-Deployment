@@ -1,0 +1,27 @@
+{$WWW_DOMAIN:www.peykemehr.ir} {
+	redir https://{$SITE_DOMAIN:peykemehr.ir}{uri} permanent
+}
+
+{$SITE_DOMAIN:peykemehr.ir} {
+	request_body {
+		max_size 320MB
+	}
+
+	header {
+		-Server
+		Strict-Transport-Security "max-age=31536000"
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		?X-Content-Type-Options "nosniff"
+		?X-Frame-Options "DENY"
+		?Referrer-Policy "same-origin"
+	}
+
+	reverse_proxy frontend:80 {
+		transport http {
+			dial_timeout 15s
+			response_header_timeout 300s
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}

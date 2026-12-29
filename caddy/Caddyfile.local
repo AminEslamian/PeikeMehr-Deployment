@@ -1,0 +1,22 @@
+:80 {
+	request_body {
+		max_size 320MB
+	}
+
+	header {
+		-Server
+		Permissions-Policy "geolocation=(), microphone=(), camera=()"
+		?X-Content-Type-Options "nosniff"
+		?X-Frame-Options "DENY"
+		?Referrer-Policy "same-origin"
+	}
+
+	reverse_proxy frontend:80 {
+		transport http {
+			dial_timeout 15s
+			response_header_timeout 300s
+			read_timeout 300s
+			write_timeout 300s
+		}
+	}
+}
