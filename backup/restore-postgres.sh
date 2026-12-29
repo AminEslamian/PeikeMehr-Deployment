@@ -122,7 +122,7 @@ if [ "${MODE}" = "list" ]; then
     if [ -f "${SOURCE}" ]; then
         DUMP_FILE="${SOURCE}"
     else
-        TMP_DUMP="$(mktemp /tmp/peykemehr-restore-XXXXXX.dump)"
+        TMP_DUMP="$(mktemp /tmp/peykemehr-restore-XXXXXX)"
         download_from_s3 "${SOURCE}" "${TMP_DUMP}"
         DUMP_FILE="${TMP_DUMP}"
     fi
@@ -142,7 +142,7 @@ if [ "${MODE}" = "file" ]; then
     fi
     DUMP_FILE="${SOURCE}"
 elif [ "${MODE}" = "s3" ]; then
-    TMP_DUMP="$(mktemp /tmp/peykemehr-restore-XXXXXX.dump)"
+    TMP_DUMP="$(mktemp /tmp/peykemehr-restore-XXXXXX)"
     download_from_s3 "${SOURCE}" "${TMP_DUMP}"
     DUMP_FILE="${TMP_DUMP}"
 fi
