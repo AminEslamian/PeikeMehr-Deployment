@@ -95,7 +95,7 @@ from botocore.config import Config
 path = os.environ["BACKUP_FILE"]
 key = os.environ["BACKUP_KEY"]
 expected = os.environ["BACKUP_SHA256"]
-bucket = os.environ["AWS_STORAGE_BUCKET_NAME"]
+bucket = os.getenv("BACKUP_S3_BUCKET_NAME") or os.environ["AWS_STORAGE_BUCKET_NAME"]
 
 with open(path, "rb") as handle:
     size = os.fstat(handle.fileno()).st_size

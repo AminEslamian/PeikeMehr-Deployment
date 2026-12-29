@@ -151,10 +151,12 @@ services:
     env_file:
       - .env
     environment:
+      TZ: ${TZ:-Asia/Tehran}
       POSTGRES_HOST: ${POSTGRES_HOST:-db}
       POSTGRES_PORT: ${POSTGRES_PORT:-5432}
       BACKUP_CRON: ${BACKUP_CRON:-0 3 * * *}
       BACKUP_UPLOAD_S3: ${BACKUP_UPLOAD_S3:-true}
+      BACKUP_S3_BUCKET_NAME: ${BACKUP_S3_BUCKET_NAME:-}
     depends_on:
       db:
         condition: service_healthy

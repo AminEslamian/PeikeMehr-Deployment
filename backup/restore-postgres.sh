@@ -70,7 +70,7 @@ from botocore.config import Config
 
 requested = os.environ["BACKUP_SOURCE_KEY"]
 out_path = os.environ["BACKUP_OUT_PATH"]
-bucket = os.environ["AWS_STORAGE_BUCKET_NAME"]
+bucket = os.getenv("BACKUP_S3_BUCKET_NAME") or os.environ["AWS_STORAGE_BUCKET_NAME"]
 
 client = boto3.client(
     "s3",
